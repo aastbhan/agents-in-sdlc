@@ -1,57 +1,57 @@
 ---
-title: "レッスン 2 - 星評価の追加で小さな成果を得る"
-description: "GitHub Copilot app で最初のエージェントセッションを開始し、ゲームカードに小さな変更を加えて、最初の pull request としてマージします。"
+title: "レッスン 2 - 星評価を追加する: 小さな改善"
+description: "GitHub Copilot app で最初の agent session を開始してゲーム カードに小さな変更を加え、最初のプルリクエストとしてマージします。"
 authors:
   - geektrainer
-lastUpdated: 2026-07-09
+lastUpdated: 2026-10-22
 ---
 
-前のレッスンでは、ワークスペースを確認し、クイックチャットを使いました。ここでは、**エージェントセッション**を開始し、プロジェクトに最初の変更を加えます。変更は小規模なものにします。ゲームのデータにはすでに星評価が含まれていますが、ホームページのゲームカードにはまだ表示されていません。エージェントに表示を依頼し、変更をレビューして、最初の pull request としてマージします。
+workspace を確認し、Quick chat を試したので、次は **agent session** を始めてプロジェクトに最初の変更を加えます。変更は小さく保ちます。各ゲームのデータには星評価が含まれていますが、ホームページのゲーム カードにはまだ表示されていません。agent に評価を表示させ、変更をレビューして、最初のプルリクエストとしてマージします。
 
-このレッスンでは、次の内容を学習します。
+このレッスンでは、次のことを行います。
 
-- エージェントセッションを開始し、セッションの構成を理解する。
-- プロジェクトに小規模で対象を絞った変更を加えるようエージェントに依頼する。
-- ワークスペースの差分ビューで変更をレビューする。
-- アプリをローカルで実行し、ブラウザーで変更を確認する。
-- 最初の pull request を作成してマージする。
+- agent session を開始し、session の構造を学ぶ。
+- agent に小さく、範囲の明確な変更を依頼する。
+- workspace の差分ビューで変更をレビューする。
+- アプリをローカルで起動し、ブラウザーで変更を確認する。
+- 最初のプルリクエストを作成してマージする。
 
 ## シナリオ
 
-Tailspin Toys の各ゲームには星評価を設定でき、ゲーム詳細ページにはすでに表示されています。一方、ホームページのゲームカードには、タイトル、カテゴリー、パブリッシャー、説明だけが表示されています。最初のセッションの準備運動として、各カードに既存の評価を表示するようエージェントに依頼します。小規模で自己完結した、最初のセッションに最適な変更です。
+Tailspin Toys の各ゲームには星評価があり、ゲーム詳細ページにはすでに表示されています。しかし、ホームページのゲーム カードにはタイトル、カテゴリ、出版社、説明しか表示されていません。最初の練習として、既存の評価をカードに表示します。最初の session に適した、小さく独立した変更です。
 
-## セッションの構造
+## Session の構造
 
-**セッション**とは、分離された独自のワークスペースで実行されるエージェントとの会話です。すべてのセッションに**専用の git worktree とブランチ**が割り当てられます。そのため、一方では機能を追加し、もう一方ではバグを修正するなど、変更を競合させずに複数のセッションを同時に実行できます。セッションはリポジトリごとにグループ化されてサイドバーに表示され、選択すると切り替えられます。
+**Session** は、それぞれ独立した workspace で動く agent との会話です。各 session には専用の **Git worktree と branch** が用意されます。そのため、機能追加と bug 修正など複数の作業を同時に進めても、変更が衝突しません。sidebar では session がリポジトリごとにまとめられ、選択して切り替えられます。
 
-セッション内には、エージェントとの**会話**、ファイルを調査および編集するときのエージェントの**ツールアクティビティ**、差分付きの**変更済みファイル**一覧という3つの要素が表示されます。
+Session では、agent との**会話**、ファイルを調べて編集する agent の **tool activity**、差分付きの**変更ファイル一覧**を確認できます。
 
-## セッションを開始して変更を依頼する
+## Session を開始して変更を依頼する
 
-新しいセッションを開始し、プロジェクトの調査と機能の実装に取りかかります。[前のレッスン][prior-lesson]では、GitHub リポジトリからプロジェクトを追加しました。そのリポジトリ用の新しいセッションを作成し、変更を依頼します。
+プロジェクトを確認して機能を実装する新しい session を始めます。[app の設定][prior-lesson]で GitHub リポジトリからプロジェクトを追加しました。そのリポジトリに新しい session を作成し、変更を依頼します。
 
-1. GitHub Copilot app に戻ります。アプリを閉じている場合は開きます。
-2. **Projects** の横にある **+** を選択します。
-3. リポジトリとして `tailspin-toys` を選択します。
-4. プロンプトボックスの下で **new working tree** と **Interactive** モードを選択します。次のプロンプトを使って変更を依頼します。
+1. GitHub Copilot app を開きます。
+2. sidebar 上部の **+** を選択して session を開始します。
+3. repository として `tailspin-toys` を選択します。
+4. prompt 欄の下で **new working tree** と **Interactive** mode を選択し、次の prompt を入力します。
 
-    ```plaintext
-    Show each game's starRating out of 5 in the game cards on the list page. If the rating is null, show "No rating yet". Keep the card layout as it is, add tests, and run the relevant checks.
-    ```
+   ```plaintext
+   Show each game's starRating out of 5 in the game cards on the list page. If the rating is null, show "No rating yet". Keep the card layout as it is, add tests, and run the relevant checks.
+   ```
 
-5. <kbd>Enter</kbd> を押して、プロンプトを Copilot に送信します。
+5. <kbd>Enter</kbd> を押して prompt を Copilot に送ります。
 
-Copilot app は、最初にプロジェクトの分離されたコピーである新しい worktree を作成して作業を開始します。次にプロジェクトを調査し、新機能の追加に必要な更新対象ファイルを見つけて、必要なコードを作成します。これで Copilot app を使って新機能を追加できました。
+Copilot app はまず新しい worktree、つまりプロジェクトの分離されたコピーを作成します。次にプロジェクトを調べ、新機能に必要なファイルを見つけてコードを作成します。GitHub Copilot app を使って機能を追加できました。
 
 ## 差分をレビューする
 
-AI が生成したすべての変更は、どれほど小さくてもマージ前にレビューする必要があります。Copilot app 内で変更を確認します。
+小さな変更であっても、AI が生成した変更はマージする前にレビューします。Copilot app で変更を確認しましょう。
 
-1. アプリの右上隅にある **Toggle review panel** を選択します。Copilot が行った未処理の変更がすべて表示される差分画面が開きます。
+1. app の右上にある **Toggle review panel** を選択します。開いた panel で **Changes** を選択し、変更ファイルと差分を確認します。
 
-    ![Create PR の右側にある Toggle review panel ボタンを矢印で示した GitHub Copilot app の上部ツールバー](../../../_images/app-2-review-panel.png)
+   ![Create PR の右側に Toggle review panel ボタンがある GitHub Copilot app 上部ツールバー](../../../_images/app-2-review-panel.png)
 
-2. ゲームの詳細表示に使用される中心的なファイル `GameCard.astro` にコードが追加されていることを確認します。次のような小さなブロックが追加されているはずです。評価がある場合は表示し、`starRating` が `null` の場合は "No rating yet" を表示します。
+2. ゲーム詳細を表示する中心的なファイル `GameCard.astro` にコードが追加されています。評価があれば表示し、`starRating` が `null` なら `No rating yet` を表示する、次のような小さな block が追加されます。
 
    ```astro
    {game.starRating !== null ? (
@@ -66,61 +66,62 @@ AI が生成したすべての変更は、どれほど小さくてもマージ�
    ```
 
 > [!NOTE]
-> Copilot は、すべての生成 AI ツールと同様に決定論的ではなく確率的に動作するため、実際のコードは上記と異なる場合があります。ただし、比較的よく似たものになります。
+> Copilot は、すべての生成 AI ツールと同様に確率的に動作するため、コードは例と異なる場合があります。似た実装になっているはずです。
 
 ## 変更を確認する
 
-ブラウザーを開く前に、エージェントの自動チェック結果をレビューします。数値の `starRating` と `null` の場合の代替表示をテストしていることを確認します。前提条件が不足していたり、チェックがスキップされていたりする場合は成功ではありません。インストールの要求は内容を確認してから承認してください。
+ブラウザーを開く前に、agent が実行した自動チェックの結果を確認します。数値の `starRating` と `null` の fallback がテストされていることを確認します。前提条件が不足していたり、チェックが skip されていたりする場合は成功とは見なしません。インストールを許可する前に依頼内容を確認してください。
 
-コードを読むだけで動くと判断するのではなく、Copilot に Web サイトを開かせて、更新された UI を確認しましょう。Web サイトを起動し、ブラウザーキャンバスで開くよう依頼できます。
+コードを読んだだけで動作すると判断せず、Copilot に Web サイトを起動してもらい、Copilot app 内の browser canvas で UI を確認します。
 
 > [!TIP]
-> キャンバスは、Copilot app 内で利用できるインタラクティブなウィジェットです。後のレッスンではカスタムキャンバスを調べ、自分でも作成しますが、ここでは組み込みのブラウザーキャンバスを使用します。
+> Canvas は Copilot app 内で使える interactive widget です。後でカスタム canvas を確認して作成しますが、ここでは組み込みの browser canvas を使います。
 
-1. 次のプロンプトを使い、アプリを起動してブラウザーキャンバスでページを開くよう Copilot に依頼します。
+1. Copilot にアプリを起動して browser canvas で開くよう依頼します。
 
-    ```plaintext
-    Start the app and open it in the browser canvas.
-    ```
+   ```plaintext
+   Start the app and open it in the browser canvas.
+   ```
 
-2. しばらくするとアプリが起動し、Copilot app 内にブラウザーウィンドウが開きます。
-3. 評価済みのゲームカードに5点満点の値が表示されることを確認します。
-4. 確認が終わったら、次のプロンプトを使い、このセッションで起動した開発サーバーを停止するよう Copilot に依頼します。
+2. しばらくするとアプリが起動し、Copilot app 内に browser window が開きます。
+3. 評価があるゲーム カードに 5 段階評価が表示されることを確認します。
+4. 作業が終わったら、次の prompt で session の開発サーバーを停止します。
 
-    ```plaintext
-    Stop the dev server and close the browser canvas.
-    ```
+   ```plaintext
+   Stop the dev server and close the browser canvas.
+   ```
 
-## 最初の pull request を作成してマージする
+## 最初のプルリクエストを作成してマージする
 
-機能を作成できました。次は、新しいコードを既存のコードベースにマージするための pull request (PR) を作成します。
+機能を実装できたので、コードを既存の codebase にマージするためのプルリクエスト (PR) を作成します。
 
-1. 右上隅にある **Create PR** を選択します。
-2. 求められた場合は **Sign in with your browser** を選択し、画面の指示に従って認証します。
-3. Copilot が PR の作成を開始します。
-4. チャットのすぐ上にある **PR** バブルを選択し、レビューペインで PR を開いて pull request を確認します。必要に応じて、ここで PR をレビューできます。
-5. 準備ができたら **Ready to merge** を選択します。
-6. 新しいダイアログウィンドウで **Merge pull request** を選択し、pull request をマージします。
+1. 右上の **Create PR** を選択します。
+2. 認証を求められた場合は **Sign in with your browser** を選び、案内に従います。
+3. PR 作成に対応する issue が必要だと Copilot が伝えた場合は、案内に従って処理するよう確認します。
+4. Copilot が PR を作成します。
+5. chat のすぐ上にある **PR** bubble を選択し、review panel で PR を開きます。ここで内容を確認できます。
+6. 準備ができたら **Ready to merge** を選択します。
+7. 表示された dialog で **Merge pull request** を選択してマージします。
 
 ## まとめと次のステップ
 
-最初のエージェントセッションを開始し、最初の変更をリリースしました。具体的には、次の作業を行いました。
+GitHub Copilot app を使って最初の変更をリリースしました。このレッスンでは、次のことを行いました。
 
-- エージェントセッションを開始し、セッションの構成を学習した。
-- ゲームカードに小規模で対象を絞った変更を加えるようエージェントに指示した。
-- ワークスペースの差分ビューで変更をレビューした。
-- アプリをローカルで実行し、ブラウザーで星評価を確認した。
-- PR 1 を作成し、チェックをレビューして、明示的にマージした。
+- agent session を開始し、session の構造を学ぶ。
+- agent にゲーム カードの小さく、範囲の明確な変更を依頼する。
+- workspace の差分ビューで変更をレビューする。
+- アプリをローカルで実行し、ブラウザーで星評価を確認する。
+- PR 1 を作成し、チェックをレビューして明示的にマージする。
 
-次は、[フィルター機能の Issue から開始し、Plan モードと Autopilot モードを使用して][next-lesson]、より大規模な機能を構築します。
+次は[フィルタリング issue を起点に Plan と Autopilot mode を使い][next-lesson]、より大きな機能を作成します。
 
 ## リソース
 
-- [GitHub Copilot app でのエージェントセッションの操作][agent-sessions]
+- [GitHub Copilot app で agent session を扱う][agent-sessions]
 - [GitHub Copilot app について][about-copilot-app]
-- [GitHub Copilot app での Issue と pull request の管理][managing-issues-prs]
+- [GitHub Copilot app で issue とプルリクエストを管理する][managing-issues-prs]
 
-[prior-lesson]: ../1-install-copilot-app/#github-copilot-app-をインストールして構成する
+[prior-lesson]: ../1-install-copilot-app/#install-and-configure-the-github-copilot-app
 [next-lesson]: ../3-agent-modes/
 [agent-sessions]: https://docs.github.com/copilot/how-tos/github-copilot-app/agent-sessions
 [about-copilot-app]: https://docs.github.com/copilot/concepts/agents/github-copilot-app

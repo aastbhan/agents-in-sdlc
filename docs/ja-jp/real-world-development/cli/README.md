@@ -1,14 +1,15 @@
 ---
 slug: ja-jp/real-world-development/cli
 title: "GitHub Copilot CLI"
+description: "Copilot CLI のモード、カスタマイズ、MCP ツール、プルリクエスト自動化を学びながら、Tailspin Toys に 2 つの変更を加え、検証してリリースします。"
 authors:
   - geektrainer
-lastUpdated: 2026-06-30
+lastUpdated: 2026-09-18
 ---
 
-**[GitHub Copilot CLI](https://docs.github.com/copilot/concepts/agents/about-copilot-cli)** は、ターミナルで GitHub Copilot をエージェント型のコーディング アシスタントとして利用できるようにします。コードベースを探索し、コードを生成し、コマンドを実行し、外部ツールに接続できます。すべてコマンド ラインから行えるため、グラフィカル エディターに切り替えずに作業の流れを保てます。
+**[GitHub Copilot CLI](https://docs.github.com/copilot/concepts/agents/about-copilot-cli)** は、ターミナルで動作するエージェント型コーディング アシスタントです。コードベースの探索、コード生成、コマンド実行、外部ツールへの接続をコマンド ラインから行えるため、グラフィカル エディターに切り替えずに作業を続けられます。
 
-これらの演習では、Copilot CLI のインストールと認証から始め、カスタム命令でプロジェクトのコンテキストを与えたうえで、プラン モードを使って意図的に機能を実装します。続いて Playwright MCP サーバーを接続し、実際のブラウザーでその機能をテストします。その後、再利用可能な agent skill と custom agent で Copilot を拡張します。最後に、コンテキスト管理、モデル選択、共有に使う slash command を確認し、作成した内容を振り返ります。また、[GitHub Copilot CLI と Foundry を使う全 3 モジュールのオプション シリーズ][foundry]では、モデルを準備し、ホスト型エージェントを構築してデプロイし、サイトに統合できます。
+このワークショップでは、Copilot CLI のインストールと認証から始め、ゲームの星評価を表示する小さな変更を加えて、最初のプルリクエストをマージします。次に、Plan モードでフィルタリング機能を計画し、Autopilot モードで実装して、Interactive モードでレビューします。カスタム指示、既存の `quality-checks` スキル、Playwright MCP、QA カスタム エージェントを使って作業を検証し、Agent Merge で機能のプルリクエストをマージします。最後に、コンテキスト、モデル、共有、cloud agent への任意の委任に使うスラッシュ コマンドを確認します。[Foundry を組み込むオプションの全 3 モジュール シリーズ][foundry]では、モデルを準備し、カタログに基づくエージェントを構築してデプロイし、Web サイトに接続できます。
 
 ## 演習
 
@@ -16,13 +17,15 @@ lastUpdated: 2026-06-30
 |----------|-------|-------------|
 | [0. 前提条件][ex0] | セットアップ | リポジトリと codespace を作成する |
 | [1. Copilot CLI のインストール][ex1] | インストール | Copilot CLI をインストールして認証する |
-| [2. カスタム命令][ex2] | コンテキスト | 命令を追加し、Copilot CLI がどのように従うかを確認する |
-| [3. コード生成][ex3] | コード生成 | プラン モードを使って機能を生成する |
-| [4. Playwright MCP によるテスト][ex4] | 外部ツール | Playwright MCP サーバーを追加し、ブラウザーで機能をテストする |
-| [5. エージェント スキル][ex5] | スキル | 専門スキルで Copilot を強化する |
-| [6. カスタム エージェント][ex6] | エージェント | カスタム エージェントを確認して使用する |
-| [7. スラッシュ コマンド][ex7] | CLI 機能 | コンテキスト、モデル、共有、cloud agent への任意の委任を確認する |
-| [9. 振り返り][ex9] | まとめ | 重要な概念と次のステップを確認する |
+| [2. 星評価を追加する][ex2] | 最初の変更 | 既存の評価と未評価時の表示を追加し、最初のプルリクエストをマージする |
+| [3. エージェント モード: Plan と Autopilot][ex3] | エージェント モード | issue から機能を計画し、Autopilot で実装して、Interactive モードでレビューする |
+| [4. カスタム指示で Copilot を導く][ex4] | コンテキスト | 指示を確認・更新し、フィルタリング機能に適用する |
+| [5. quality-checks スキルをカスタマイズして使う][ex5] | 繰り返し可能なチェック | 既存のスキルを確認し、レポート形式を変更して実行する |
+| [6. Playwright MCP で機能を検証する][ex6] | ブラウザーによる確認 | CLI で MCP を設定し、ブラウザーでフィルタリングの動作を確認する |
+| [7. QA エージェントを作成して使う][ex7] | 要件とテスト範囲 | 専門のプロファイルを作成・選択し、最終検証の証拠を集める |
+| [8. 機能のプルリクエストを作成してマージする][ex8] | レビューとマージ | 変更全体をレビューし、プルリクエストを作成して Agent Merge を使う |
+| [9. GitHub Copilot CLI のスラッシュ コマンド][ex9] | CLI の機能 | コンテキスト、モデル、共有、cloud agent への任意の委任を確認する |
+| [10. まとめと次のステップ][ex10] | まとめ | ワークフロー、再利用可能なカスタマイズ、追加リソースを振り返る |
 | [オプション: Foundry を組み込む][foundry] | ホスト型エージェント | モデルを準備し、カタログに基づいた Backer Concierge を構築してデプロイし、Web サイトに接続する |
 
 ## 前提条件
@@ -47,11 +50,13 @@ lastUpdated: 2026-06-30
 
 [ex0]: 0-prerequisites/
 [ex1]: 1-install-copilot-cli/
-[ex2]: 2-custom-instructions/
-[ex3]: 3-generating-code/
-[ex4]: 4-mcp/
+[ex2]: 2-add-star-rating/
+[ex3]: 3-agent-modes/
+[ex4]: 4-custom-instructions/
 [ex5]: 5-agent-skills/
-[ex6]: 6-custom-agents/
-[ex7]: 7-slash-commands/
+[ex6]: 6-mcp-playwright/
+[ex7]: 7-qa-agent/
+[ex8]: 8-create-pull-request/
+[ex9]: 9-cli-power-tools/
 [foundry]: 8-foundry-agent/
-[ex9]: 9-review/
+[ex10]: 10-review/

@@ -1,106 +1,105 @@
 ---
-title: "レッスン 1 - GitHub Copilot app のインストール"
-description: "GitHub Copilot app をインストールし、テンプレートから作成したリポジトリを接続して、ワークスペースを確認し、クイックチャットを試します。"
+title: "レッスン 1 - GitHub Copilot app をインストールする"
+description: "GitHub Copilot app をインストールしてサインインし、テンプレートから作成したリポジトリを接続して、workspace を確認し簡単なチャットを試します。"
 authors:
   - geektrainer
-lastUpdated: 2026-10-05
+lastUpdated: 2026-10-22
 ---
 
-[**GitHub Copilot app**][about-copilot-app] は、エージェント主導の開発に使用するデスクトップアプリケーションです。GitHub Copilot CLI を基盤とし、GitHub とネイティブに統合されているため、リポジトリ、ブランチ、CI パイプラインをすぐに利用できます。すべての作業を自分で行うのではなく、複数のエージェントをそれぞれ分離されたワークスペースで並列に指示し、繰り返し発生するタスクを自動化するワークフロー向けに設計されています。Node.js のインストールとプロジェクトのコピーが完了したので、次はアプリをインストールして、そのリポジトリを接続します。
+**[GitHub Copilot app][about-copilot-app]** は、agent を使った開発向けのデスクトップ アプリです。GitHub Copilot CLI を基盤として GitHub と統合されているため、リポジトリ、ブランチ、CI pipeline をすぐに利用できます。複数の agent を並行して動かし、それぞれ独立した workspace で作業させる workflow に適しています。Node.js のインストールとプロジェクトの準備ができたので、app をインストールしてリポジトリを接続します。
 
-このレッスンでは、次の内容を学習します。
+このレッスンでは、次のことを行います。
 
 - GitHub Copilot app をインストールしてサインインする。
-- GitHub リポジトリからプロジェクトをアプリに追加する。
-- テンプレートによって用意されたバックログを含め、ワークスペースを確認する。
-- クイックチャットを試して、アプリ自体について学ぶ。
+- GitHub リポジトリからプロジェクトを app に追加する。
+- workspace とテンプレートで準備されたバックログを確認する。
+- 簡単なチャットで app について質問する。
 
 ## シナリオ
 
-チームは、増え続けるバックログに対応するために AI エージェントを導入しています。Copilot app では、Issue の選択、エージェントの実行、変更のレビュー、pull request のマージを一か所から指示できます。このレッスンでは、アプリをインストールして接続し、プロジェクトについての会話を始められるようにします。
+チームは、増え続けるバックログに取り組むため AI agent の導入を進めています。Copilot app を使うと、issue の選択、agent の起動、変更のレビュー、プルリクエストのマージを 1 か所で管理できます。このレッスンでは app をインストールしてリポジトリを接続し、プロジェクトについての会話を始める方法を学びます。
 
 > [!NOTE]
-> 対象となる Copilot プランが必要です。Copilot Student またはいずれかの有料プラン (Pro、Pro+、Business、Enterprise) を利用してください。Copilot Business または Copilot Enterprise を使用している場合、アプリを動作させるには管理者が **Copilot CLI** ポリシーを有効にする必要があります。
+> 対象の Copilot プランが必要です。Copilot Free、Copilot Student、または有料プラン (Pro、Pro+、Business、Enterprise) を利用できます。Copilot Business または Enterprise の場合、管理者が **GitHub Copilot app** policy を有効にしておく必要があります。
 
-## GitHub Copilot app をインストールして構成する
+## GitHub Copilot app をインストールして設定する
 
-GitHub Copilot app を使用するには、まずアプリをインストールします。Windows、macOS、Linux 向けのバージョンが用意されています。アプリをインストールして認証し、Tailspin Toys リポジトリを追加します。
+まず GitHub Copilot app をインストールします。Windows、macOS、Linux 版があります。インストールして認証し、Tailspin Toys リポジトリを app に追加しましょう。
 
-1. ブラウザーで [GitHub Copilot app のランディングページ][download-app]を開きます。
-2. 使用しているプラットフォーム向けのアプリをダウンロードし、ランディングページの手順に従ってインストールします。
-3. インストールが完了したら、アプリを開きます。
-4. **Sign in to GitHub** を選択し、画面の指示に従って GitHub.com または GHE.com のアカウントでサインインします。データ所在地に対応した GitHub Enterprise Cloud を使用している場合は **GitHub Enterprise Cloud** を選択し、求められたら `*.ghe.com` のホスト名を入力します。
+1. ブラウザーで [GitHub Copilot app のページ][download-app]を開きます。
+2. 使用している platform 用の app をダウンロードし、ページの手順に従ってインストールします。
+3. インストール後、app を開きます。
+4. **Sign in to GitHub** を選択し、GitHub.com または GHE.com アカウントでサインインします。データ所在地を使う GitHub Enterprise Cloud の場合は **GitHub Enterprise Cloud** を選び、求められたら `*.ghe.com` の hostname を入力します。
 
-   GitHub Enterprise Server を使用している場合は、まずクラウドアカウントでオンボーディングを完了します。その後、**Settings** を開き、**Accounts**、**Add account**、**GitHub Enterprise Server** の順に選択します。[Enterprise Server のサインインガイド][ghes-sign-in]に従い、ブラウザーでアプリを承認します。
+   GitHub Enterprise Server を使用する場合は、まず cloud account で onboarding を完了します。その後 **Settings** を開き、**Accounts**、**Add account**、**GitHub Enterprise Server** の順に選択します。[Enterprise Server のサインイン ガイド][ghes-sign-in]に従い、ブラウザーで app を認証します。
 
-5. 認証後、リポジトリを接続するよう求められます。先ほど作成した `<YOUR_GITHUB_HANDLE>/tailspin-toys` という名前の Tailspin Toys リポジトリを選択します。
-6. **Continue** を選択してオンボーディングを続けます。
-7. テーマの選択を求められたら、最も好みのものを選び、**Finish** を選択します。
+5. onboarding でリポジトリを選択する画面が表示されたら、テンプレートから作成した Tailspin Toys リポジトリを選択します。選択をスキップし、onboarding 後にプロジェクトを追加することもできます。
+6. theme を選ぶよう求められたら選択し、onboarding を完了します。
+7. sidebar の **Sessions** にリポジトリが表示されていることを確認します。すでに表示されていれば、再度追加する必要はありません。
+8. リポジトリが接続されていない場合は、**Sessions** の横にある **+** を選択して新しい session を作成し、**Add GitHub repository** を選択します。前提条件のレッスンで記録した owner と repository 名を使います。
+9. sidebar にリポジトリが表示されることを確認します。この画面では `tailspin-toys` などの repository folder が **Sessions** の下にまとまり、その下に個別の session が表示されます。
 
-> [!NOTE]
-> Tailspin Toys のコピーが一覧に自動的に表示されなかった場合は、アプリのオンボーディングを完了した後に追加できます。完了すると、Copilot app のホーム画面が表示されます。そこで **Choose from GitHub** を選択し、リポジトリ名 (\<YOUR_GITHUB_HANDLE\>/tailspin-toys) で検索して選択します。これでリポジトリが Copilot app に追加されます。
+## Workspace を確認する
 
-## ワークスペースを確認する
+プロジェクトを接続したら、sidebar の主な領域を確認します。
 
-プロジェクトを接続したら、各領域を確認します。アプリのサイドバーは、主に次の領域で構成されています。
+- **New** - Copilot との新しい chat session を開始します。
+- **Pull requests** - app の GitHub 統合でプルリクエストを確認します。一覧の閲覧と filter、CI status の確認、レビューを app 内で行えます。
+- **Issues** - issue の一覧を閲覧して filter し、issue から session を始めます。
+- **Automations** — 保存した agent task をスケジュールまたはオンデマンドで実行します。todo list や定期的な保守など、繰り返し作業を任せるのに便利です。ワークショップでは次の手順として紹介します。演習の一部ではありません。
+- **Customize** - MCP server、plugin、skill などを Copilot app に追加します。後で Playwright MCP を設定するときに使います。
+- **Chats** — branch や専用 workspace が不要な質問やブレインストーミングのための軽い会話です。最初の chat を始めると表示されます。表示されていない場合は **Sessions** の横にある **+** を選び、最初の chat を始めます。
+- **Sessions** — repository folder と agent session をまとめます。`tailspin-toys` などのリポジトリ名を選ぶと repository view が開き、その下の session を選ぶと会話に戻れます。各 session は独立した workspace で動くため、変更が衝突せず複数の作業を同時に進められます。星評価の追加で最初の session を作成します。
 
-- **New** - 名前のとおり、ここから Copilot との新しいチャットセッションを開始できます。
-- **Pull requests** - アプリの GitHub ネイティブ統合を通じて表示される pull request です。アプリを離れずに、pull request の参照や絞り込み、CI ステータスの確認、pull request のレビューを行えます。
-- **Issues** - 同じように表示される Issue です。Issue の参照や絞り込み、Issue からのセッション開始を行えます。
-- **Automations** - スケジュールまたはオンデマンドで実行する、保存済みのエージェントタスクです。やることリストの管理、定期的なプロジェクトの保守、その他の手間のかかる作業を任せるのに役立ちます。振り返りでは次のステップとしてリンクを紹介し、追加の演習にはしません。
-- **Customize** - MCP server、プラグイン、スキルなどのコンポーネントによって、Copilot app に機能を追加します。Playwright MCP の設定に使用します。
-- **Chats** - 独自のブランチやワークスペースを必要としない、質問やブレインストーミング向けの簡易的な会話です。このレッスンの最後に試します。
-- **Sessions** - エージェントが作業する場所です。各セッションは分離された独自のワークスペースで実行されるため、変更が競合することなく複数のセッションを同時に実行できます。次のレッスンで最初のセッションを開始します。
-
-ワークショップを進めながら、ワークスペースを確認していきます。
+ワークショップを進めながら workspace の使い方を学びます。
 
 > [!TIP]
-> 迷ったときは Copilot に質問しましょう。操作方法がわからない場合や、何かが可能かどうか知りたい場合は、Copilot に尋ねると案内してくれます。
+> 操作方法がわからない場合や機能の有無を知りたい場合は、Copilot に質問してください。案内を受けられます。
 
-### 用意されたバックログを確認する
+### 準備済みのバックログを確認する
 
-バックログのないプロジェクトはほとんどなく、Tailspin Toys も例外ではありません。テンプレートからリポジトリを作成したときに用意された、現在のバックログを確認しましょう。
+ほとんどのプロジェクトと同じように、Tailspin Toys にもバックログがあります。テンプレート作成時に用意された issue を確認しましょう。
 
-1. サイドバーで **Issues** を選択します。
-2. Issue 番号を決めつけず、次のタイトルで検索します。
+1. sidebar の **Sessions** の下にある Tailspin Toys の repository folder を選択します。folder の下にある個別 session ではありません。repository 上部の navigation で **Issues** を選択します。
+2. issue 番号ではなくタイトルで、次の issue を探します。
 
    - Allow users to filter games by category and publisher
    - Update our repository coding standards
 
-3. Issue を選択して詳細を読みます。各 Issue はエージェントセッションの開始点にもなります。小規模な最初の変更を完了した後、フィルター機能の Issue から作業を開始します。
+3. issue を選択して詳細を読みます。それぞれの issue から agent session を開始できます。最初の小さな変更を終えた後、フィルタリング issue から作業を始めます。
 
 > [!NOTE]
-> **Issues** と **Pull requests** の項目一覧は自動的に絞り込まれ、Copilot app に追加したリポジトリの項目だけが表示されます。ほかのリポジトリの作業項目を表示するには、そのリポジトリをアプリに追加してください。
+> **Issues** と **Pull requests** の一覧は、Copilot app に追加したリポジトリの項目だけを自動的に表示します。ほかのリポジトリの work item を見たい場合は、リポジトリを app に追加してください。
 
-## クイックチャットを試す
+## 簡単な chat を試す
 
-アプリに慣れるには、アプリ自体について質問するのが効果的です。その用途には **quick chat** が適しています。Quick chats ではブランチや worktree を作成せずに質問やブレインストーミングができるため、セッションを必要としない、その場限りの簡単な質問に最適です。
+app の使い方に慣れるために、app 自体について質問してみましょう。Quick chat は、branch や worktree を作らずに質問やブレインストーミングを行えます。session を作る必要がない、短時間の質問に適しています。
 
-1. サイドバーで **Chats** の横にある **+** を選択し、新しいチャットを開きます。
-2. アプリのセッションがどのように動作するかを尋ねます。
+1. sidebar の **Chats** の横にある **+** を選択して新しい chat を開きます。**Chats** がまだ表示されていない場合は、**Sessions** の横にある **+** を選択して最初の chat を始めます。終了後に **Chats** が表示されます。
+2. app 自体の session の動作について質問します。
 
    ```plaintext
    How does the GitHub Copilot app use worktrees?
    ```
 
-3. 会話ビューで回答を読みます。各セッションが分離された独自の git worktree で実行されるため、変更が競合することなく複数のエージェントを並列実行できることがわかります。会話はいつでも継続でき、新しいチャットも開始できます。
+3. 会話ビューで応答を読みます。各 session が独立した Git worktree で実行されるため、複数 agent を並行して動かしても変更が衝突しません。会話は続けても、いつでも新しい chat を始めてもかまいません。
 
 ## まとめと次のステップ
 
-GitHub Copilot app をインストールし、プロジェクトを接続して、ワークスペースを確認しました。学習した内容は次のとおりです。
+GitHub Copilot app をインストールしてプロジェクトを接続し、workspace を確認しました。次のことを学びました。
 
-- アプリをインストールして GitHub にサインインする。
+- app をインストールして GitHub にサインインする。
 - GitHub リポジトリからプロジェクトを追加する。
-- ワークスペースを確認し、**Issues** で用意されたバックログを見つける。
-- クイックチャットを使って、その場限りの簡単な質問をする。
+- workspace と **Issues** にある準備済みのバックログを確認する。
+- Quick chat で簡単な質問をする。
 
-次は、最初のエージェントセッションを開始し、ゲームカードに星評価を表示する最初の変更をプロジェクトに加えます。[レッスン 2「星評価の追加で小さな成果を得る」][next-lesson]に進んでください。
+次は[最初の agent session][next-lesson]を始め、ゲーム カードに星評価を表示します。
 
 ## リソース
 
 - [GitHub Copilot app について][about-copilot-app]
-- [GitHub Copilot app の概要][getting-started]
-- [GitHub Copilot app でのエージェントセッションの操作][agent-sessions]
+- [GitHub Copilot app を使い始める][getting-started]
+- [GitHub Copilot app で agent session を扱う][agent-sessions]
 
 [next-lesson]: ../2-add-star-rating/
 [about-copilot-app]: https://docs.github.com/copilot/concepts/agents/github-copilot-app
